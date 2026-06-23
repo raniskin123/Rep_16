@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Билет 16 — оптимизация комментариев</title>
+    <style>
+        body { font-family: system-ui, Arial, sans-serif; margin: 0; background: #f8f9fa; color: #202124; }
+        .container { max-width: 960px; margin: 0 auto; padding: 24px; }
+        .article { background: #ffffff; padding: 18px; border-radius: 10px; margin-bottom: 16px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+        .muted { color: #5f6368; }
+        .comment { border-left: 3px solid #d0d7de; padding-left: 12px; margin-top: 10px; }
+        .counter { display: inline-block; padding: 4px 8px; border-radius: 999px; background: #eef2ff; }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <h1>Билет 16 — оптимизация загрузки комментариев</h1>
+        <p class="muted">Статьи, авторы и комментарии загружаются без N+1-запросов.</p>
+
+        {% for article in articles %}
+            <article class="article">
+                <h2>{{ article.title }}</h2>
+                <p class="muted">Автор: {{ article.author.name }}</p>
+                <p>{{ article.body }}</p>
+                <p><span class="counter">Комментариев: {{ article.comment_count }}</span></p>
+
+                {% for comment in article.public_comments %}
+                    <div class="comment">
+                        <strong>{{ comment.author.name }}</strong>
+                        <p>{{ comment.text }}</p>
+                    </div>
+                {% empty %}
+                    <p class="muted">Комментариев пока нет.</p>
+                {% endfor %}
+            </article>
+        {% empty %}
+            <p>Статей пока нет.</p>
+        {% endfor %}
+    </main>
+</body>
+</html>
